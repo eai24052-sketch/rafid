@@ -3,10 +3,10 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import { getCookie, setCookie, deleteCookie } from 'hono/cookie';
 import { HTTPException } from 'hono/http-exception';
 import type { z } from 'zod';
+import type { Database, Statement } from './db.ts';
 
 export type Env = {
-  DB: D1Database;
-  ASSETS: Fetcher;
+  DB: Database;
   /** "1" opens the staff area without a key and renews the sample data every day */
   DEMO_MODE: string;
   STAFF_KEY?: string;
@@ -26,7 +26,7 @@ export type Board = {
 type Options = {
   /** Tables emptied before the sample data is written again, children first */
   tables: string[];
-  seed: (env: Env) => Promise<D1PreparedStatement[]> | D1PreparedStatement[];
+  seed: (env: Env) => Promise<Statement[]> | Statement[];
 };
 
 const DAY = 86_400_000;
@@ -49,7 +49,7 @@ export function fail(status: 400 | 401 | 403 | 404 | 409 | 413 | 415 | 429, mess
 }
 
 /** One statement per table however many rows there are */
-export function insertRows(db: D1Database, table: string, columns: string[], rows: unknown[][]) {
+export function insertRows(db: Database, table: string, columns: string[], rows: unknown[][]) {
   const values = columns.map((_, i) => `value->>'$[${i}]'`).join(', ');
   return db.prepare(`INSERT INTO ${table} (${columns.join(', ')}) SELECT ${values} FROM json_each(?1)`).bind(JSON.stringify(rows));
 }
@@ -67,7 +67,7 @@ export async function body<T extends z.ZodType>(c: Ctx, schema: T): Promise<z.ou
 
 export async function limit(c: Ctx, name: string, max: number, seconds: number) {
   const window = Math.floor(Date.now() / 1000 / seconds);
-  const key = await sha256(`${name}|${window}|${c.req.header('cf-connecting-ip') ?? 'local'}`);
+  const key = await sha256(`${name}|${window}|${c.req.header('x-real-ip') ?? 'local'}`);
   const row = await c.env.DB.prepare(
     `INSERT INTO rate_limits (key, hits, expires) VALUES (?1, 1, ?2)
      ON CONFLICT (key) DO UPDATE SET hits = hits + 1 RETURNING hits`,

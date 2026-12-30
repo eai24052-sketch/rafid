@@ -15,7 +15,7 @@
 
 ## التقنيات
 
-TypeScript، Hono، Zod، Cloudflare Workers، قاعدة D1 (SQLite)، وواجهة JavaScript بدون إطار عمل.
+TypeScript، Hono، Zod، Node.js على Vercel، قاعدة Turso (libSQL)، وواجهة JavaScript بدون إطار عمل.
 
 ## التشغيل
 
@@ -27,6 +27,6 @@ npm test
 npm run dev
 ```
 
-قبل التشغيل انسخ `.dev.vars.example` إلى `.dev.vars` وضع فيه مفتاح HMAC المشترك مع أجهزة المحطات.
+قبل التشغيل انسخ `.env.example` إلى `.env` وضع فيه مفتاح HMAC المشترك مع أجهزة المحطات.
 
-لإيقاف الوضع التجريبي اجعل `DEMO_MODE` بقيمة `0` وأضف مفتاح دخول الموظفين: `npx wrangler secret put STAFF_KEY`.
+محلياً تُحفظ البيانات في ملف SQLite داخل `.data`. لإيقاف الوضع التجريبي اجعل `DEMO_MODE` بقيمة `0` وأضف مفتاح دخول الموظفين: `STAFF_KEY` في متغيرات البيئة.
