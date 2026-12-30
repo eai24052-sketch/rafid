@@ -1,0 +1,26 @@
+{
+  "name": "rafid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "مراقبة مناسيب المياه",
+  "scripts": {
+    "dev": "npm run migrate && wrangler dev --port 8804",
+    "migrate": "wrangler d1 migrations apply DB --local",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "hono": "^5.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261227.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

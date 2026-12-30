@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رافد | مراقبة مناسيب المياه</title>
+<meta name="description" content="مناسيب النهر خلال 72 ساعة مع توقع وإنذار مبكر.">
+<meta name="theme-color" content="#BFE3EC">
+<meta property="og:title" content="رافد | مراقبة مناسيب المياه">
+<meta property="og:description" content="مناسيب النهر خلال 72 ساعة مع توقع وإنذار مبكر.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Noto+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<main>
+  <section class="river">
+    <canvas aria-hidden="true"></canvas>
+    <header><h1>رافد</h1><p class="lead">النهر كما تقرأه خمس محطات، من السد إلى الأهوار.</p></header>
+    <div class="posts"></div>
+    <div class="time"><label for="hour">الوقت</label><input id="hour" type="range" min="0" max="71" value="71"><output></output></div>
+  </section>
+  <section class="depth">
+    <div class="detail" data-in></div>
+    <form id="leak" data-in>
+      <h2>بلّغ عن مشكلة في الماء</h2>
+      <label class="field"><span>أقرب محطة</span><select name="station"></select></label>
+      <label class="field"><span>المشكلة</span><select name="kind"></select></label>
+      <label class="field"><span>صف المكان</span><textarea name="note" rows="3" minlength="5" maxlength="300" required></textarea></label>
+      <button class="btn">أرسل البلاغ</button><p class="done" role="status"></p>
+    </form>
+    <form id="track" data-in><label class="field"><span>رمز بلاغ سابق</span><input name="code" required maxlength="10" dir="ltr" autocomplete="off"></label><button class="btn">اعرض حالته</button><p class="done" role="status"></p></form>
+  </section>
+</main>
+<footer class="notice">
+  <p>موقع تجريبي من أعمال <a href="https://eai24052-sketch.github.io/cv/">مالك الاشتر مازن</a>، لا يمثل أي جهة رسمية. البيانات افتراضية وتتجدد يومياً، فلا تكتب معلومات شخصية حقيقية.</p>
+  <p><a href="/staff">دخول الموظفين</a> · <a href="https://github.com/eai24052-sketch/rafid">الكود على GitHub</a></p>
+</footer>
+</body>
+</html>

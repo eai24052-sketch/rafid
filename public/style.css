@@ -1,0 +1,24 @@
+/* The page is a cut through the river: sky, water, then deeper water */
+:root { --theme: #BFE3EC; --bg: #04303D; --fg: #E8F6F7; --accent: #F2C14E; --on-accent: #0B2A33; --panel: #0A4353; --line: #2D6B7A; --radius: .6rem; --font: "Noto Sans Arabic", Tahoma, sans-serif; --display: "El Messiri", sans-serif; }
+.river { position: relative; height: max(42rem, 100svh); overflow: hidden; background: linear-gradient(#A9D8E6, #E9F6F4 45%, #0C7487 45%); color: #0B2A33; }
+.river canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.river header { position: relative; max-width: 82rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+h1 { font-size: clamp(4rem, 12vw, 8.5rem); line-height: 1.25; } .lead { font-size: 1.3rem; }
+.posts button { position: absolute; top: calc(var(--y) * 1px); left: calc(var(--x) * 1px); translate: -50% -100%; min-width: 7.5rem; padding: .45rem .7rem; border: 0; border-bottom: 5px solid var(--s); border-radius: .6rem; background: #fff; color: #0B2A33; line-height: 1.45; box-shadow: 0 8px 22px #0B2A3340; transition: scale .2s; }
+.posts button:hover { scale: 1.06; } .posts [aria-pressed=true] { background: #0B2A33; color: #fff; }
+.posts b { display: block; font: 700 1.55rem/1.35 var(--display); } .posts small { display: block; font-size: .85rem; }
+.normal { --s: #1C9A5B; } .rising { --s: #E0A100; } .low { --s: #B9770E; } .high { --s: #D03A2B; }
+.time { position: absolute; inset: auto 0 1.6rem; display: flex; align-items: center; gap: 1rem; max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; color: #fff; font-weight: 600; }
+.time input { flex: 1; min-width: 0; accent-color: #F2C14E; height: 2rem; direction: ltr; } output { min-width: 8.5rem; }
+.depth { display: grid; gap: 2.5rem; max-width: 82rem; margin: 0 auto; padding: 3.5rem 1.25rem; }
+h2 { font-size: 2.2rem; } .detail { grid-column: 1 / -1; }
+.facts { display: flex; flex-wrap: wrap; gap: .6rem 2.5rem; margin: .8rem 0; } .facts b { font-size: 1.3rem; }
+.chart { position: relative; } .chart svg { display: block; width: 100%; height: auto; direction: ltr; touch-action: pan-y; }
+.chart .grid { stroke: #2D6B7A; stroke-width: 1; } .chart text { fill: #BFDDE2; font-size: 12px; }
+.chart .limit { stroke: #F2A093; stroke-width: 1.5; stroke-dasharray: 6 5; } .chart .level { fill: none; stroke: #6FD3E3; stroke-width: 2.5; stroke-linejoin: round; } .chart .next { fill: none; stroke: #F2C14E; stroke-width: 2.5; stroke-dasharray: 3 6; stroke-linecap: round; }
+.chart .odd { fill: #F2A093; stroke: #04303D; stroke-width: 2; } .chart .cross { stroke: #fff; stroke-width: 1; }
+.tip { position: absolute; top: 0; padding: .4rem .8rem; border-radius: .4rem; background: #fff; color: #0B2A33; font-size: .9rem; pointer-events: none; white-space: nowrap; }
+.key { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-size: .95rem; } .key i { display: inline-block; width: 1.4rem; margin-inline-end: .5rem; border-top: 3px solid var(--k); vertical-align: middle; }
+#leak, #track { display: grid; gap: 1rem; align-content: start; } .btn { justify-self: start; }
+@media (min-width: 55rem) { .depth { grid-template-columns: 1.5fr 1fr; } }
+@media (max-width: 45rem) { .posts button { min-width: 0; padding: .3rem .4rem; } .posts small { font-size: .68rem; max-width: 3.6rem; } .posts b { font-size: 1.1rem; } output { min-width: 5rem; font-size: .85rem; } }

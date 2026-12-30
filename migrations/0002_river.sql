@@ -1,0 +1,6 @@
+CREATE TABLE stations (id TEXT PRIMARY KEY, name TEXT NOT NULL, km INTEGER NOT NULL, low REAL NOT NULL, high REAL NOT NULL) WITHOUT ROWID;
+CREATE TABLE readings (station TEXT NOT NULL REFERENCES stations (id), at INTEGER NOT NULL, level REAL NOT NULL, flow REAL NOT NULL, salinity REAL NOT NULL, PRIMARY KEY (station, at)) WITHOUT ROWID;
+CREATE TABLE leaks (
+  id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, owner TEXT NOT NULL, station TEXT NOT NULL REFERENCES stations (id), kind TEXT NOT NULL,
+  note TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'visited', 'closed')), created_at INTEGER NOT NULL
+);
